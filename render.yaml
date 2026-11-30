@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: shocn-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /ping
+    envVars:
+      - key: FRONTEND_ORIGIN
+        value: https://secret-hitler-online-cn.onrender.com
+
+  - type: web
+    name: secret-hitler-online-cn
+    runtime: static
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: ./frontend/build
+    envVars:
+      - key: REACT_APP_SERVER_ADDRESS
+        value: shocn-api.onrender.com
+      - key: REACT_APP_WEBSOCKET_HEADER
+        value: wss://

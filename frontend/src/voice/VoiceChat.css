@@ -1,0 +1,32 @@
+.voice-chat {
+  position: fixed;
+  z-index: 1000;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: min(94vw, 640px);
+  padding: 10px 12px;
+  color: #f4eee0;
+  background: rgba(25, 26, 24, .96);
+  border: 1px solid #9a865d;
+  border-radius: 6px;
+  box-shadow: 0 3px 14px #0008;
+  font: 14px Montserrat, sans-serif;
+}
+.voice-chat button, .voice-chat select {
+  padding: 6px 9px;
+  color: inherit;
+  background: #464039;
+  border: 1px solid #a9956d;
+  border-radius: 4px;
+  font: inherit;
+}
+.voice-chat button { cursor: pointer; }
+.voice-status { opacity: .82; }
+.voice-error { flex-basis: 100%; color: #ffb7a8; }
+@media (max-width: 600px) {
+  .voice-chat { right: 8px; bottom: 8px; left: 8px; max-width: none; }
+}
